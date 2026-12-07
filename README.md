@@ -13,6 +13,8 @@ noisysecrets.verify(secret)  # True
 
 This package implements the [draft Noisy Secrets specification](https://tooling.apache.org/noisy-secrets.html). It is licensed under the Apache License 2.0.
 
+Published on PyPi at https://pypi.org/project/noisysecrets/
+
 ## Reporting issues
 
 Report bugs at https://github.com/apache/tooling-noisy-secrets/issues.
