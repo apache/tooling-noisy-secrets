@@ -36,12 +36,12 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "latest-known"
-      - run: uv run --locked python -I scripts/check_version.py
+      - run: uv run --frozen --only-group release asfcycle check version
         env:
           PRE_COMMIT_FROM_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
           PRE_COMMIT_REMOTE_BRANCH: ${{ github.ref }}
           PRE_COMMIT_TO_REF: ${{ github.sha }}
-      - run: uv run --locked python -I scripts/check_uv_pins.py
+      - run: uv run --frozen --only-group release asfcycle check pins
       - run: uv run --locked prek run --show-diff-on-failure --color=always --all-files
         env:
           PREK_SKIP: version

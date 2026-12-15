@@ -18,6 +18,7 @@ Specification = "https://tooling.apache.org/noisy-secrets.html"
 
 [dependency-groups]
 dev = [{ include-group = "test" }, "prek", "pyright", "ruff", "zizmor"]
+release = ["asfcycle==0.0.1"]
 test = ["pytest"]
 
 [tool.ruff]
@@ -25,7 +26,8 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["C90", "E", "F", "I", "N", "RUF", "S", "UP", "W"]
-per-file-ignores = { "scripts/*" = ["S603", "S607"], "tests/*" = ["S101"] }
+per-file-ignores = { "tests/*" = ["S101"] }
 
 [tool.uv]
 exclude-newer = "5 days"
+exclude-newer-package = { asfcycle = false }
